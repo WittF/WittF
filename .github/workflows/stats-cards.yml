@@ -1,0 +1,50 @@
+# 每天生成一次主页 README 用的统计卡，存成仓库里的静态图。
+# 原来是 README 直接引用 stats.gitth.dev 现算：一次要 3–6 秒，
+# 而 GitHub 的图片代理约 4 秒超时，缓存一过期就容易裂图。
+name: Update stats cards
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 每天 19:17 UTC（北京时间 03:17）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-cards
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # STATS_PAT：本人的 token，统计才含私有仓库的提交；
+      # fail_on_error：取数失败就让这次任务失败，不拿报错卡覆盖好图。
+      - name: Generate dark card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=WittF&show_icons=true&icon_color=A0A0A0&hide_rank=false&title_color=A0A0A0&text_color=FFFFFF&theme=dark
+          path: profile/stats-dark.svg
+          token: ${{ secrets.STATS_PAT }}
+          fail_on_error: "true"
+
+      - name: Generate light card
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=WittF&show_icons=true&icon_color=4A4A4A&hide_rank=false&title_color=616161&text_color=1F2328&border_color=000000&theme=transparent
+          path: profile/stats-light.svg
+          token: ${{ secrets.STATS_PAT }}
+          fail_on_error: "true"
+
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git commit -m "Update stats cards" || exit 0
+          git push

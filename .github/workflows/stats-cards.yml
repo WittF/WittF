@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # STATS_PAT：本人的 token，统计才含私有仓库的提交；
       # fail_on_error：取数失败就让这次任务失败，不拿报错卡覆盖好图。

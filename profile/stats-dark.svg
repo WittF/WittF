@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">WittF&#39;s GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Stars Earned: 569, Total Commits  (last year) : 7673, Total PRs: 1698, Total Issues: 190, Contributed to (last year): 26</desc>
+        <desc id="descId">Total Stars Earned: 569, Total Commits  (last year) : 7584, Total PRs: 1700, Total Issues: 192, Contributed to (last year): 26</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 28.866128386033054;
+        stroke-dashoffset: 28.86030520838758;
       }
     }
   
@@ -184,7 +184,7 @@
         x="224.01"
         y="12.5"
         data-testid="commits"
-      >7.7k</text>
+      >7.6k</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
@@ -214,7 +214,7 @@
         x="224.01"
         y="12.5"
         data-testid="issues"
-      >190</text>
+      >192</text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1050ms" transform="translate(25, 0)">

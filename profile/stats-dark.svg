@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">WittF&#39;s GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Stars Earned: 569, Total Commits  (last year) : 7620, Total PRs: 1736, Total Issues: 205, Contributed to (last year): 26</desc>
+        <desc id="descId">Total Stars Earned: 569, Total Commits  (last year) : 7627, Total PRs: 1747, Total Issues: 205, Contributed to (last year): 26</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 28.82939815121652;
+        stroke-dashoffset: 28.829398150364877;
       }
     }
   
